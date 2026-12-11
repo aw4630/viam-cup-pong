@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.mp4
+.module_id
+published.txt
+HANDOFF.md
+PROMPT.txt
+reference/
+*.command

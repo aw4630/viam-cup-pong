@@ -1,0 +1,6 @@
+mujoco>=3.2
+numpy
+viam-sdk>=0.40
+pillow
+imageio[ffmpeg]
+pyopengl

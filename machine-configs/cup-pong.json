@@ -1,0 +1,13 @@
+{
+  "fragments": [{ "id": "7cd2adb4-38a7-431b-a511-70176b5d9ede" }],
+  "modules": [
+    { "type": "registry", "name": "hackathons_cup-pong", "module_id": "hackathons:cup-pong", "version": "latest" }
+  ],
+  "components": [
+    { "name": "scene-cam", "api": "rdk:component:camera", "model": "hackathons:cup-pong:scene-cam", "attributes": {} },
+    { "name": "referee", "api": "rdk:component:sensor", "model": "hackathons:cup-pong:referee", "attributes": {} }
+  ],
+  "services": [
+    { "name": "simjam-test", "api": "rdk:service:generic", "model": "hackathons:cup-pong:simjam-test", "attributes": {} }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://dl.viam.dev/module.schema.json",
+  "module_id": "simjam:cup-pong",
+  "visibility": "public",
+  "url": "",
+  "description": "Robot cup pong in MuJoCo: two Franka Panda arms rack cups, throw a ping pong ball and clear sunk cups. Live camera with scoreboard + referee sensor.",
+  "models": [
+    {
+      "api": "rdk:component:camera",
+      "model": "simjam:cup-pong:scene-cam",
+      "short_description": "Live render of the cup pong game with a scoreboard"
+    },
+    {
+      "api": "rdk:component:sensor",
+      "model": "simjam:cup-pong:referee",
+      "short_description": "Points, cups left, games won, turn and last throw; DoCommand skill/sabotage/run_test"
+    },
+    {
+      "api": "rdk:service:generic",
+      "model": "simjam:cup-pong:simjam-test",
+      "short_description": "Judging service: reset / run (PASS/FAIL test) / status / sabotage"
+    }
+  ],
+  "entrypoint": "run.sh"
+}
