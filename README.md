@@ -1,5 +1,39 @@
 # Robot Cup Pong (Viam Robot Sim Jam)
 
+![Robot cup pong running live on Viam](docs/cup_pong_demo.gif)
+
+> [!IMPORTANT]
+> ## Judges: quick Q&A
+>
+> **How do I test it?** On the machine's **simjam-test** card: `{"command": "reset"}` then `{"command": "run"}` -> `passed: true`, 10/10 checks (~8 s).
+> Then `{"command": "sabotage", "mode": "red_frozen"}` + `{"command": "run"}` -> `passed: false`. `reset` restores it.
+>
+> **Is the self-adjusting "cheating"?** No, it's feedback, like a player watching where their miss went. The arm never
+> sees its own hidden release error; it only sees where each throw went and infers the correction. The one simulator
+> shortcut: it reads the ball's position from the physics engine; a real robot would need a camera to track it.
+>
+> **Is it reinforcement learning?** No, it's **self-calibration from feedback** (adaptive / iterative learning control).
+> Each throw yields a precise miss vector (e.g. 4 cm short, 2 cm right); the arm shifts its next aim by 30% of it,
+> throws steeper after a rim-out and flatter after a big distance miss. RL only gets "sank it or not" and needs
+> thousands of tries; this converges in a handful.
+>
+> **Does it keep getting better?** It improves fast, then plateaus. Game 1 misses by ~8-13 cm on average; once the
+> systematic error is learned it settles around 3-6 cm and ~40-45% sinks. What remains is fresh random variation every
+> throw (launch noise ~6 cm/s for "pro"), which no correction can remove. Servo heat drift keeps moving the target, so
+> the arm keeps correcting just to hold steady. A few points up or down over ~60 throws is chance, not decline.
+>
+> **Why the randomness?** It stands in for real arm variability: grip slip, servo tracking error, timing jitter,
+> vibration. Tests use fixed seeds, so `run` is repeatable.
+>
+> **Limitations:** arms follow planned trajectories exactly (no torque limits or motor dynamics; servo heat is a simple
+> drift model); the ball is released kinematically with a planned velocity, not flung by finger contact; no ball spin;
+> water in cups is extra mass plus damping, not a fluid; CPU-only rendering; the ball is 44 mm (10% over regulation)
+> for visibility.
+>
+> **Next steps for realism:** physics-driven joint control with torque limits, a per-joint thermal model, ball spin,
+> and a vision-based ball tracker instead of ground truth.
+
+
 Two Franka Emika Panda arms, **RED** and **BLUE**, play cup pong across an 8 ft table in MuJoCo.
 
 - Before every game each arm takes cups off its **nested stack** on the side shelf and sets them on the
